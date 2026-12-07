@@ -1,0 +1,148 @@
+/* Fame Software — style partage (groupe A)
+   Original, statique. Fond sombre #0a0e1a, rouge #e10600, blanc. */
+:root {
+  --bg: #0a0e1a;
+  --bg-2: #101828;
+  --bg-3: #141f33;
+  --red: #e10600;
+  --red-dark: #a80500;
+  --white: #ffffff;
+  --muted: #b8c0d4;
+  --line: #24304d;
+  --gold: #d9a441;
+  --radius: 14px;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+a { color: #ff6b66; }
+a:hover { color: var(--white); }
+img { max-width: 100%; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* En-tete / navigation */
+.site-header {
+  position: sticky; top: 0; z-index: 50;
+  background: rgba(10, 14, 26, .96);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  max-width: var(--max); margin: 0 auto; padding: 12px 20px;
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+.brand { color: var(--white); text-decoration: none; font-weight: 800; letter-spacing: .04em; font-size: 1.05rem; }
+.brand span { color: var(--red); }
+.main-nav { display: flex; gap: 4px; flex-wrap: wrap; margin-left: auto; }
+.main-nav a {
+  color: var(--muted); text-decoration: none; font-size: .92rem;
+  padding: 8px 10px; border-radius: 8px;
+}
+.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--white); background: var(--bg-3); }
+.nav-toggle {
+  display: none; margin-left: auto;
+  background: var(--red); color: var(--white); border: 0; border-radius: 8px;
+  padding: 9px 12px; font-size: 1rem; cursor: pointer;
+}
+.lang-toggle {
+  background: transparent; color: var(--white); border: 1px solid var(--line);
+  border-radius: 999px; padding: 7px 12px; cursor: pointer; font-weight: 700;
+}
+.lang-toggle:hover { border-color: var(--red); }
+
+/* Heros et sections */
+.hero { padding: 56px 0 36px; border-bottom: 1px solid var(--line); }
+.hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; margin: 0 0 12px; }
+.hero p.lead { color: var(--muted); font-size: 1.12rem; max-width: 760px; }
+.kicker { color: var(--red); font-weight: 800; letter-spacing: .12em; text-transform: uppercase; font-size: .82rem; }
+section { padding: 36px 0; }
+section h2 { font-size: 1.7rem; margin: 0 0 8px; }
+section h3 { margin: 0 0 8px; }
+.section-intro { color: var(--muted); max-width: 780px; }
+.badge {
+  display: inline-block; background: var(--red); color: var(--white);
+  border-radius: 999px; padding: 3px 10px; font-size: .8rem; font-weight: 700;
+}
+.badge-soon { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+.tag { color: var(--muted); font-size: .9rem; }
+
+/* Cartes */
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.card {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px;
+}
+.card h3 { margin-top: 0; }
+.card p { color: var(--muted); }
+.card ul { padding-left: 20px; color: var(--muted); }
+.card .price { color: var(--white); font-weight: 800; }
+.card--omega { border-color: var(--red); background: linear-gradient(180deg, #1a0d12, var(--bg-2)); }
+.card--accent { border-top: 4px solid var(--red); }
+
+/* Accents par artiste */
+.accent-famestyle { --artist: #e10600; }
+.accent-chikas { --artist: #ff4d8d; }
+.accent-elpadre { --artist: #d9a441; }
+.accent-kingcognac { --artist: #c98a2e; }
+.accent-ftn { --artist: #2ea8ff; }
+.artist-card { border-top: 4px solid var(--artist, var(--red)); }
+.artist-card h3 { color: var(--artist, var(--red)); }
+
+/* Boutons */
+.btn {
+  display: inline-block; background: var(--red); color: var(--white);
+  text-decoration: none; font-weight: 700; padding: 11px 18px; border-radius: 999px;
+  border: 1px solid var(--red); margin: 6px 8px 6px 0;
+}
+.btn:hover { background: var(--red-dark); color: var(--white); }
+.btn-ghost { background: transparent; border-color: var(--line); color: var(--white); }
+.btn-ghost:hover { border-color: var(--red); }
+.btn[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+
+/* Listes et encadres */
+.callout {
+  background: var(--bg-3); border: 1px solid var(--line); border-left: 4px solid var(--red);
+  border-radius: 10px; padding: 18px 20px; margin: 18px 0;
+}
+.callout p { margin: 6px 0; color: var(--muted); }
+.callout strong { color: var(--white); }
+.facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.fact { background: var(--bg-2); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+.fact strong { display: block; font-size: 1.35rem; }
+.fact span { color: var(--muted); font-size: .92rem; }
+table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--muted); font-size: .9rem; }
+td { color: var(--white); }
+.note { color: var(--muted); font-size: .92rem; }
+hr { border: 0; border-top: 1px solid var(--line); margin: 28px 0; }
+
+/* Pied de page */
+.site-footer { border-top: 1px solid var(--line); padding: 32px 0 40px; color: var(--muted); }
+.site-footer nav { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.site-footer a { color: var(--white); text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; }
+
+/* Responsive */
+@media (max-width: 860px) {
+  .grid, .grid-2, .facts { grid-template-columns: 1fr; }
+  .nav-toggle { display: inline-block; }
+  .main-nav { display: none; width: 100%; flex-direction: column; margin-left: 0; }
+  .main-nav.open { display: flex; }
+  .main-nav a { padding: 10px 6px; border-bottom: 1px solid var(--line); }
+  .hero { padding: 40px 0 28px; }
+}
+
+/* Correctif coordinateur : les portails artistes utilisent <body class="famestyle|chikas|elpadre|kingcognac|ftn"> — même accent que les cartes .accent-* */
+body.famestyle { --artist: #c0c5ce; }
+body.chikas { --artist: #ff4d8d; }
+body.elpadre { --artist: #d9a441; }
+body.kingcognac { --artist: #c98a2e; }
+body.ftn { --artist: #94a3b8; }
