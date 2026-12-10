@@ -645,7 +645,7 @@ footer a{display:inline-block;min-height:48px;padding:12px 20px;font-size:1rem;l
 <section id="lecteur" class="page-section">
 <h2 class="sec" data-fr="Lecteur — 45 tours" data-en="Player — 45 RPM">Lecteur — 45 tours</h2>
 <div class="card lecteur-carte">
-<p class="lecteur-compte-ligne"><span id="lecteur-compte">32 titres en écoute gratuite sur 34 titres du lecteur</span></p>
+<p class="lecteur-compte-ligne"><span id="lecteur-compte">31 titres en écoute gratuite sur 33 titres du lecteur</span></p>
 <p class="lecteur-intro" data-fr="Toute la discographie de F.T.N. dans un seul lecteur : écoute gratuite, titre par titre. Le téléchargement MP3 reste payant (0,50 $ CA) — voir les boutons « Télécharger » de la discographie." data-en="All of F.T.N.’s discography in a single player: free listening, track by track. MP3 download stays paid ($0.50 CAD) — see the “Download” buttons in the discography.">Toute la discographie de F.T.N. dans un seul lecteur : écoute gratuite, titre par titre. Le téléchargement MP3 reste payant (0,50 $ CA) — voir les boutons « Télécharger » de la discographie.</p>
 <div class="lecteur-haut">
   <div class="lecteur-platine">
@@ -721,9 +721,8 @@ footer a{display:inline-block;min-height:48px;padding:12px 20px;font-size:1rem;l
 <div class="lecteur-piste jouable" data-index="28" data-mid="something-in-the-way-nirvana-fame"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Something in the Way Nirvana &amp; Fame</span><span class="lecteur-piste-meta">Nirvana &amp; Fame · 3:55</span></div>
 <div class="lecteur-piste jouable" data-index="29" data-mid="about-a-girl-nirvana-fame"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">About a Girl Nirvana &amp; Fame</span><span class="lecteur-piste-meta">Nirvana &amp; Fame · 3:02</span></div>
 <div class="lecteur-piste jouable" data-index="30" data-mid="on-plain-nirvana-fame"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">On Plain Nirvana &amp; Fame</span><span class="lecteur-piste-meta">Nirvana &amp; Fame · 3:09</span></div>
-<div class="lecteur-piste jouable" data-index="31" data-mid="tired-of-pain"><span class="lecteur-piste-icone" aria-hidden="true">▶</span><span class="lecteur-piste-titre">Tired of Pain (Inspired by Kurt Cobain)</span><span class="lecteur-piste-meta">Nirvana &amp; Fame · 3:32</span></div>
-<div class="lecteur-piste non-jouable" data-index="32" data-mid="yt-n5nPO8wYi9I"><span class="lecteur-piste-titre">Where did you Sleep last Night by Fame</span><span class="lecteur-piste-meta">Nirvana &amp; Fame</span><span class="track-links"><a class="track-listen" href="https://www.youtube.com/watch?v=n5nPO8wYi9I" target="_blank" rel="noopener" data-fr="Écouter" data-en="Listen">Écouter</a> · <span class="track-soon" data-fr="MP3 non disponible pour le moment" data-en="MP3 not available yet">MP3 non disponible pour le moment</span></span></div>
-<div class="lecteur-piste non-jouable" data-index="33" data-mid="yt-3nSCSTncpAo"><span class="lecteur-piste-titre">Smells like Teen Spirit REMIX 2019</span><span class="lecteur-piste-meta">Nirvana &amp; Fame</span><span class="track-links"><a class="track-listen" href="https://www.youtube.com/watch?v=3nSCSTncpAo" target="_blank" rel="noopener" data-fr="Écouter" data-en="Listen">Écouter</a> · <span class="track-soon" data-fr="MP3 non disponible pour le moment" data-en="MP3 not available yet">MP3 non disponible pour le moment</span></span></div>
+<div class="lecteur-piste non-jouable" data-index="31" data-mid="yt-n5nPO8wYi9I"><span class="lecteur-piste-titre">Where did you Sleep last Night by Fame</span><span class="lecteur-piste-meta">Nirvana &amp; Fame</span><span class="track-links"><a class="track-listen" href="https://www.youtube.com/watch?v=n5nPO8wYi9I" target="_blank" rel="noopener" data-fr="Écouter" data-en="Listen">Écouter</a> · <span class="track-soon" data-fr="MP3 non disponible pour le moment" data-en="MP3 not available yet">MP3 non disponible pour le moment</span></span></div>
+<div class="lecteur-piste non-jouable" data-index="32" data-mid="yt-3nSCSTncpAo"><span class="lecteur-piste-titre">Smells like Teen Spirit REMIX 2019</span><span class="lecteur-piste-meta">Nirvana &amp; Fame</span><span class="track-links"><a class="track-listen" href="https://www.youtube.com/watch?v=3nSCSTncpAo" target="_blank" rel="noopener" data-fr="Écouter" data-en="Listen">Écouter</a> · <span class="track-soon" data-fr="MP3 non disponible pour le moment" data-en="MP3 not available yet">MP3 non disponible pour le moment</span></span></div>
 </div>
 </div>
 </section>
@@ -983,13 +982,11 @@ var DL_COVERS={'holes':'assets/covers/holes-512.jpg','f t n':'assets/covers/ftn-
 function dlCoverFor(albumName){
   var n=norm(albumName);
   if(n.indexOf('r3r')===0){
-    if(n.indexOf('part 2')!==-1)return 'assets/covers/r3r-part2.jpg';
-    if(n.indexOf('part 3')!==-1)return 'assets/covers/r3r-part3.jpg';
-    return 'assets/covers/r3r-ep.jpg';
+    return DL_DEFAULT_COVER;
   }
   var b=baseAlbumName(albumName);
   if(DL_COVERS[b])return DL_COVERS[b];
-  if(b.indexOf('arriva')===0)return 'assets/covers/arriva.jpg';
+  if(b.indexOf('arriva')===0)return DL_DEFAULT_COVER;
   return DL_DEFAULT_COVER;
 }
 function dlMidInfo(mid){
