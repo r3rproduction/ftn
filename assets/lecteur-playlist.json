@@ -1,7 +1,7 @@
 {
-  "genere_le": "2026-12-05",
-  "total": 34,
-  "jouables": 32,
+  "genere_le": "2026-12-09 23:24 (corrigé groupe E)",
+  "total": 33,
+  "jouables": 31,
   "titres": [
     {
       "titre": "Freedom",
@@ -436,20 +436,6 @@
       "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/ftn/on-plain-nirvana-fame.mp3",
       "duree": "3:09",
       "duree_s": 189
-    },
-    {
-      "titre": "Tired of Pain (Inspired by Kurt Cobain)",
-      "album": "Nirvana & Fame",
-      "annee": "2019",
-      "date_album": "2019-01-01",
-      "pochette": "assets/covers/nirvana-fame-512.jpg",
-      "mid": "tired-of-pain",
-      "jouable": true,
-      "ecoute_url": "https://www.youtube.com/watch?v=GL5ogGyLhIg",
-      "ecoute_label": "YouTube",
-      "mp3_url": "https://fame-server.thastevefame.workers.dev/mp3/r3r/ftn/tired-of-pain.mp3",
-      "duree": "3:32",
-      "duree_s": 212
     },
     {
       "titre": "Where did you Sleep last Night by Fame",
