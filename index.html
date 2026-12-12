@@ -289,11 +289,12 @@ input,select,textarea{max-width:100%}
 <script id="fame-stabilite-cellulaire-script">
 (function(){var meta=document.querySelector('meta[name="viewport"]');if(!meta)return;var original=meta.getAttribute('content')||'width=device-width, initial-scale=1';var timer=null;var pending=null;function reset(){var vv=window.visualViewport;if(vv&&Math.abs(vv.scale-1)<0.01)return;meta.setAttribute('content',original+', maximum-scale=1');clearTimeout(timer);timer=setTimeout(function(){meta.setAttribute('content',original);},350);}function schedule(){clearTimeout(pending);pending=setTimeout(reset,2000);}function cancel(){clearTimeout(pending);}function onEnd(e){if(!e.touches||e.touches.length===0)schedule();}document.addEventListener('touchstart',cancel,{passive:true});document.addEventListener('gesturestart',cancel,{passive:true});document.addEventListener('touchend',onEnd,{passive:true});document.addEventListener('touchcancel',onEnd,{passive:true});document.addEventListener('gestureend',schedule,{passive:true});})();
 </script>
+<link rel="preconnect" href="https://fame-server.thastevefame.workers.dev" crossorigin>
 </head>
 <body>
 <a href="#contenu" class="skip-link" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
 <noscript><p style="text-align:center;padding:12px;background:#0066cc;color:#fff;font-weight:bold;margin:0"><span data-fr="JavaScript est désactivé : le lecteur, les téléchargements MP3 et le changement de langue nécessitent JavaScript." data-en="JavaScript is disabled: the player, MP3 downloads and language switching require JavaScript.">JavaScript est désactivé : le lecteur, les téléchargements MP3 et le changement de langue nécessitent JavaScript.</span></p></noscript>
-<div id="top-banner"><img src="assets/header.jpg" alt="F.T.N. — R3R Production" width="2736" height="912"></div>
+<div id="top-banner"><img src="assets/header.jpg" alt="F.T.N. — R3R Production" width="2736" height="912" loading="lazy" decoding="async"></div>
 <button id="menu-btn" aria-label="Menu" onclick="toggleMenu()"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
 <div id="menu-overlay" onclick="closeMenu()"></div>
 <aside id="side-panel" aria-label="Sections">
@@ -334,7 +335,7 @@ input,select,textarea{max-width:100%}
 <header>
 <a class="backlink" href="https://thefamecorporation.github.io/r3rproduction">← R3R Production</a>
 <h1>F.T.N.</h1>
-<img class="photo-profil" src="assets/ftn-photo.jpg" alt="F.T.N.">
+<img class="photo-profil" src="assets/ftn-photo.jpg" alt="F.T.N." loading="lazy" decoding="async">
 <p class="tagline" data-fr="Groupe rock/métal — R3R Production" data-en="Rock/metal band — R3R Production">Groupe rock/métal — R3R Production</p>
 <p class="note" data-fr="Photo de profil : bientôt disponible — ce sera la photo du compte YouTube @officialftn." data-en="Profile photo: coming soon — it will be the photo from the YouTube account @officialftn.">Photo de profil : bientôt disponible — ce sera la photo du compte YouTube @officialftn.</p>
 </header>
@@ -1330,7 +1331,7 @@ if(typeof setLang==='function'){var _songsSetLang=setLang;setLang=function(l){_s
 <div id="bio-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo">
 <div class="bio-lightbox-box">
 <button type="button" class="bio-lightbox-close" onclick="closeBioLightbox()" aria-label="Fermer">×</button>
-<img id="bio-lightbox-img" src="" alt="">
+<img id="bio-lightbox-img" src="" alt="" loading="lazy" decoding="async">
 
 <div id="bio-lightbox-links"></div>
 </div>
