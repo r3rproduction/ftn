@@ -275,6 +275,20 @@ body{background:radial-gradient(1100px 520px at 50% -80px,rgba(0,191,255,.26),tr
 @media (min-width:1600px){.wrap,main,.container{max-width:1560px!important}}
 </style>
 <link rel="canonical" href="https://r3rproduction.github.io/ftn">
+<!-- STABILITE CELLULAIRE PERMANENTE (2026-12-12, ordre Steve : aucun glissement/zoom parasite, affichage stable, et ca demeure) : bloc a reappliquer tel quel a chaque future poussee des 16 sites. Ne pas retirer. -->
+<style id="fame-stabilite-cellulaire">
+*,*::before,*::after{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@supports not (overflow:clip){html,body{overflow-x:hidden}}
+body{position:relative;touch-action:manipulation;overscroll-behavior-x:none}
+img,video,canvas,svg,iframe,table{max-width:100%}
+img,video{height:auto}
+pre{max-width:100%;overflow-x:auto}
+input,select,textarea{max-width:100%}
+</style>
+<script id="fame-stabilite-cellulaire-script">
+(function(){var meta=document.querySelector('meta[name="viewport"]');if(!meta)return;var original=meta.getAttribute('content')||'width=device-width, initial-scale=1';var timer=null;var pending=null;function reset(){var vv=window.visualViewport;if(vv&&Math.abs(vv.scale-1)<0.01)return;meta.setAttribute('content',original+', maximum-scale=1');clearTimeout(timer);timer=setTimeout(function(){meta.setAttribute('content',original);},350);}function schedule(){clearTimeout(pending);pending=setTimeout(reset,2000);}function cancel(){clearTimeout(pending);}function onEnd(e){if(!e.touches||e.touches.length===0)schedule();}document.addEventListener('touchstart',cancel,{passive:true});document.addEventListener('gesturestart',cancel,{passive:true});document.addEventListener('touchend',onEnd,{passive:true});document.addEventListener('touchcancel',onEnd,{passive:true});document.addEventListener('gestureend',schedule,{passive:true});})();
+</script>
 </head>
 <body>
 <a href="#contenu" class="skip-link" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
