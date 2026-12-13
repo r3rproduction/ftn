@@ -290,6 +290,14 @@ input,select,textarea{max-width:100%}
 (function(){var meta=document.querySelector('meta[name="viewport"]');if(!meta)return;var original=meta.getAttribute('content')||'width=device-width, initial-scale=1';var timer=null;var pending=null;function reset(){var vv=window.visualViewport;if(vv&&Math.abs(vv.scale-1)<0.01)return;meta.setAttribute('content',original+', maximum-scale=1');clearTimeout(timer);timer=setTimeout(function(){meta.setAttribute('content',original);},350);}function schedule(){clearTimeout(pending);pending=setTimeout(reset,2000);}function cancel(){clearTimeout(pending);}function onEnd(e){if(!e.touches||e.touches.length===0)schedule();}document.addEventListener('touchstart',cancel,{passive:true});document.addEventListener('gesturestart',cancel,{passive:true});document.addEventListener('touchend',onEnd,{passive:true});document.addEventListener('touchcancel',onEnd,{passive:true});document.addEventListener('gestureend',schedule,{passive:true});})();
 </script>
 <link rel="preconnect" href="https://fame-server.thastevefame.workers.dev" crossorigin>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<script src="assets/a07-connect.js" defer></script>
 </head>
 <body>
 <a href="#contenu" class="skip-link" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
