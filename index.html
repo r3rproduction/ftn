@@ -2,7 +2,7 @@
 <html lang="fr-CA">
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: ; frame-src https:; media-src 'self' https://fame-server.thastevefame.workers.dev; connect-src 'self' https://fame-server.thastevefame.workers.dev https://fame-server-backup.thastevefame.workers.dev https://cloudflareinsights.com; font-src 'self'; object-src 'none'; base-uri 'self'">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>F.T.N. — Groupe rock/métal | R3R Production</title>
 <meta name="description" content="F.T.N. — groupe rock/métal de R3R Production : Steve Fame (chant), Daniel Roy (guitare lead), Yvan Magny (batterie), Jason Newsted (basse), Dave Grohl (guitare rythmique). 3 albums, 31 titres, 31 MP3.">
 <meta property="og:type" content="website">
@@ -298,6 +298,16 @@ input,select,textarea{max-width:100%}
 <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
 <script src="assets/a07-connect.js" defer></script>
+<!-- FAME STABILITE TOTALE ANTI-ZOOM CELLULAIRE (2026-12-12, ordre Steve : interface ne bouge plus sur zoom) -->
+<style id="fame-stabilite-totale-anti-zoom">
+html,body{width:100%!important;max-width:100%!important;overflow-x:clip!important;overscroll-behavior:none!important;-webkit-text-size-adjust:100%!important;text-size-adjust:100%!important}
+body{touch-action:pan-y!important}
+*,*::before,*::after{touch-action:pan-y}
+input,select,textarea{font-size:16px!important}
+</style>
+<script id="fame-stabilite-totale-anti-zoom-script">
+(function(){'use strict';var meta=document.querySelector('meta[name="viewport"]');var locked='width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover';function lock(){if(meta&&meta.getAttribute('content')!==locked)meta.setAttribute('content',locked);}lock();['gesturestart','gesturechange','gestureend'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();lock();},{passive:false});});document.addEventListener('touchmove',function(e){if(e.touches&&e.touches.length>1){e.preventDefault();lock();}},{passive:false});document.addEventListener('dblclick',function(e){e.preventDefault();lock();},{passive:false});document.addEventListener('wheel',function(e){if(e.ctrlKey||e.metaKey){e.preventDefault();lock();}},{passive:false});document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&['+','-','=','0'].indexOf(e.key)>-1){e.preventDefault();lock();}});if(window.visualViewport){window.visualViewport.addEventListener('resize',lock);window.visualViewport.addEventListener('scroll',lock);}window.addEventListener('orientationchange',function(){setTimeout(lock,50);});})();
+</script>
 </head>
 <body>
 <a href="#contenu" class="skip-link" data-fr="Aller au contenu" data-en="Skip to content">Aller au contenu</a>
