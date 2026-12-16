@@ -362,6 +362,18 @@ input,select,textarea{font-size:16px!important}
 <p class="tagline" data-fr="Groupe rock/métal — R3R Production" data-en="Rock/metal band — R3R Production">Groupe rock/métal — R3R Production</p>
 <p class="note" data-fr="Photo de profil : bientôt disponible — ce sera la photo du compte YouTube @officialftn." data-en="Profile photo: coming soon — it will be the photo from the YouTube account @officialftn.">Photo de profil : bientôt disponible — ce sera la photo du compte YouTube @officialftn.</p>
 </header>
+<!-- PARTAGER-HAUT-2026 START -->
+<div id="fame-share-top-wrap" style="text-align:center;margin:18px auto 6px;padding:0 16px">
+<button id="fame-share-top-button" type="button" data-fr="Partager" data-en="Share" aria-label="Partager" style="min-height:56px;padding:14px 34px;font-size:20px;font-weight:800;background:#fff;color:#000;border:3px solid #d40000;border-radius:999px;cursor:pointer;font-family:inherit">Partager</button>
+</div>
+<script>
+(function(){var top=document.getElementById('fame-share-top-button');if(!top)return;
+function sync(){var b=document.getElementById('fame-share-button');if(b&&b.textContent.trim()){top.textContent=b.textContent.trim();top.setAttribute('aria-label',top.textContent);}}
+top.addEventListener('click',function(){var b=document.getElementById('fame-share-button');if(b){b.scrollIntoView({behavior:'smooth',block:'center'});setTimeout(function(){b.click();},350);}else if(navigator.share){navigator.share({title:document.title,url:location.href}).catch(function(){});}});
+sync();setInterval(sync,1000);})();
+</script>
+<!-- PARTAGER-HAUT-2026 END -->
+
 <nav>
 <a href="#biographie" onclick="showSection('biographie');return false;" data-fr="À propos" data-en="About">À propos</a> · <a href="#membres" onclick="showSection('membres');return false;" data-fr="Membres" data-en="Members">Membres</a> · <a href="#musique" onclick="showSection('musique');return false;" data-fr="Musique" data-en="Music">Musique</a> · <a href="#chiffres" onclick="showSection('chiffres');return false;" data-fr="En chiffres" data-en="In numbers">En chiffres</a> · <a href="#discographie" onclick="showSection('discographie');return false;" data-fr="Discographie" data-en="Discography">Discographie</a> · <a href="#lecteur" onclick="showSection('lecteur');return false;" data-fr="Lecteur" data-en="Player">Lecteur</a> · <a href="#videos" onclick="showSection('videos');return false;" data-fr="Vidéos" data-en="Videos">Vidéos</a> · <a href="#photos" onclick="showSection('photos');return false;" data-fr="Photos" data-en="Photos">Photos</a> · <a href="#label" onclick="showSection('label');return false;" data-fr="Le label" data-en="The label">Le label</a> · <a href="#liens" onclick="showSection('liens');return false;" data-fr="Liens" data-en="Links">Liens</a> · <a class="omega-ai-link" href="https://omegaai-fame.com" target="_blank" rel="noopener" data-fr="OMEGA AI" data-en="OMEGA AI">OMEGA AI</a>
 </nav>
@@ -1527,102 +1539,6 @@ function tick(){if(done)return;var has=tokens().length>0;
  if(idle>=WARN_MS){warned=true;showBanner(Math.max(1,Math.ceil((IDLE_MS-idle)/1000)));}}
 setInterval(tick,1000);
 window.BunkerAutoLogout={idleSeconds:900,warningSeconds:840,logoutNow:logout,lastActivity:function(){return last;}};
-})();
-</script>
-
-<!-- CREATOR-MP3-REVIEW-2026-12-15: boutons createur seulement, par MP3.
-     Approuve = les 2 boutons disparaissent pour toujours (etat serveur).
-     Ne correspond pas = marque a re-downloader, boutons gardes pour re-verifier. -->
-<style>
-.fame-review{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 6px 8px;vertical-align:middle}
-.fame-review button{min-height:48px;padding:10px 16px;border-radius:999px;font-family:inherit;font-size:.95rem;font-weight:800;cursor:pointer;color:#fff}
-.fame-review .fr-ok{background:#0a6b2d;border:2px solid #2ee06f}
-.fame-review .fr-bad{background:#7a0d0d;border:2px solid #ff4d4d}
-.fame-review button:disabled{opacity:.55;cursor:wait}
-.fame-review .fr-status{font-weight:800;color:#ffb3b3}
-</style>
-<script>
-(function(){
-  var SITE='ftn';
-  var API='https://fame-server.thastevefame.workers.dev/api/creator/mp3-reviews';
-  var reviews={}, creator=false, lastToken=null, busy={};
-  function token(){try{return localStorage.getItem('fame-login-session')||'';}catch(e){return '';}}
-  function titleFor(btn){
-    if(btn.getAttribute('data-item'))return btn.getAttribute('data-item');
-    var li=btn.closest('li')||btn.parentElement;
-    if(li){var t=li.querySelector('.track-title');if(t)return t.textContent.replace(/\s+/g,' ').trim();
-      var strong=li.querySelector('strong');if(strong)return strong.textContent.trim();}
-    return (btn.getAttribute('data-mid')||'MP3');
-  }
-  function trackId(btn,idx){
-    var mid=btn.getAttribute('data-mid')||'';
-    var mp3=btn.getAttribute('data-mp3')||'';
-    var file=mp3?mp3.split('/').pop().replace(/\.mp3.*$/,''):'';
-    return (mid||file||'track')+'|'+titleFor(btn)+'|'+idx;
-  }
-  function buttons(){
-    var all=[].slice.call(document.querySelectorAll('.mini-dl[data-mid],.dl-btn[data-mp3],.dl-btn[data-item]'));
-    return all.filter(function(b){return !b.classList.contains('album-dl');});
-  }
-  function render(){
-    if(!creator)return;
-    var seen={};
-    buttons().forEach(function(btn){
-      var base=(btn.getAttribute('data-mid')||btn.getAttribute('data-mp3')||'')+'|'+titleFor(btn);
-      var idx=seen[base]||0;seen[base]=idx+1;
-      var id=trackId(btn,idx);
-      var wrap=btn.parentElement.querySelector(':scope > .fame-review[data-track="'+CSS.escape(id)+'"]');
-      var st=reviews[id]&&reviews[id].status;
-      if(st==='approved'){if(wrap)wrap.remove();return;}
-      if(wrap)return;
-      wrap=document.createElement('span');
-      wrap.className='fame-review';wrap.setAttribute('data-track',id);
-      var ok=document.createElement('button');ok.type='button';ok.className='fr-ok';
-      ok.textContent='\u2713 Titre correspond \u2014 approuver';
-      var bad=document.createElement('button');bad.type='button';bad.className='fr-bad';
-      bad.textContent='\u2717 Ne correspond pas \u2014 \u00e0 re-downloader';
-      var status=document.createElement('span');status.className='fr-status';
-      if(st==='redownload')status.textContent='\u26a0 \u00c0 re-downloader';
-      function send(state){
-        if(busy[id])return;busy[id]=true;ok.disabled=true;bad.disabled=true;
-        status.textContent='Enregistrement\u2026';
-        fetch(API,{method:'POST',headers:{'Content-Type':'application/json','x-login-session':token()},
-          body:JSON.stringify({site:SITE,track_id:id,title:titleFor(btn),
-            mp3_url:btn.getAttribute('data-mp3')||'',status:state})})
-        .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
-        .then(function(res){
-          busy[id]=false;
-          if(res.s===200&&res.d&&res.d.ok){
-            reviews[id]={status:state};
-            if(state==='approved'){wrap.remove();}
-            else{ok.disabled=false;bad.disabled=false;status.textContent='\u26a0 \u00c0 re-downloader \u2014 enregistr\u00e9';}
-          }else{ok.disabled=false;bad.disabled=false;status.textContent='Erreur \u2014 r\u00e9essaie';}
-        }).catch(function(){busy[id]=false;ok.disabled=false;bad.disabled=false;status.textContent='Erreur r\u00e9seau \u2014 r\u00e9essaie';});
-      }
-      ok.addEventListener('click',function(){send('approved');});
-      bad.addEventListener('click',function(){send('redownload');});
-      wrap.appendChild(ok);wrap.appendChild(bad);wrap.appendChild(status);
-      btn.insertAdjacentElement('afterend',wrap);
-    });
-  }
-  function load(){
-    var tk=token();
-    if(tk===lastToken&&creator){render();return;}
-    lastToken=tk;
-    if(!tk){creator=false;document.querySelectorAll('.fame-review').forEach(function(w){w.remove();});return;}
-    fetch(API+'?site='+encodeURIComponent(SITE),{headers:{'x-login-session':tk}})
-    .then(function(r){return r.json().then(function(d){return{s:r.status,d:d};});})
-    .then(function(res){
-      if(res.s===200&&res.d&&res.d.creator===true){
-        creator=true;reviews={};
-        (res.d.reviews||[]).forEach(function(r){reviews[r.track_id]=r;});
-        render();
-      }else{creator=false;document.querySelectorAll('.fame-review').forEach(function(w){w.remove();});}
-    }).catch(function(){});
-  }
-  load();setInterval(load,3000);
-  document.addEventListener('fame-creator-direct',function(){lastToken=null;load();});
-  new MutationObserver(function(){if(creator)render();}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
